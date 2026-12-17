@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>funnAI × Aira 3D Relaunch — Promo Video & Live 3D Demo</title>
+  <meta name="description" content="Aira Wakes the Flock — 32s 3D relaunch promo video with synced music & SFX, plus interactive Three.js 3D Aira web app demo for funnAI & Proof-of-AI-Work." />
+  <meta property="og:title" content="funnAI × Aira 3D Relaunch Showcase" />
+  <meta property="og:description" content="Watch the 32s 3D relaunch promo video or try the live interactive Three.js 3D Aira web app." />
+  <meta property="og:image" content="https://kanodia.github.io/funnai-aira-relaunch/poster.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a0f;
+      --surface: #13111c;
+      --surface-2: #191627;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f7fb;
+      --muted: #a3a6bd;
+      --cyan: #29ccfd;
+      --red: #ff223e;
+      --gold: #ffc943;
+      --purple: #653fc5;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(101, 63, 197, 0.25), transparent 60%),
+        radial-gradient(800px 480px at 88% 5%, rgba(41, 204, 253, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img {
+      height: 30px;
+      width: auto;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(41, 204, 253, 0.35);
+      background: rgba(41, 204, 253, 0.1);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .hero-head {
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.08;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+    h1 .accent {
+      background: linear-gradient(90deg, var(--cyan), #7ee8ff 50%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 740px;
+      margin: 0;
+    }
+    .player-card {
+      background: linear-gradient(180deg, rgba(25, 22, 39, 0.92), rgba(14, 12, 22, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(41, 204, 253, 0.08);
+      margin-bottom: 22px;
+    }
+    .video-shell {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #050408;
+      aspect-ratio: 16 / 9;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #050408;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #653fc5);
+      color: #08070d;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(41, 204, 253, 0.45);
+      background: rgba(41, 204, 253, 0.1);
+    }
+    .btn-gold {
+      background: rgba(255, 201, 67, 0.12);
+      border-color: rgba(255, 201, 67, 0.35);
+      color: var(--gold);
+    }
+    .meta-line {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .card h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 18px;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .card p, .card li {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+      display: grid;
+      gap: 6px;
+    }
+    .beat-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .beat {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+    .time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--cyan);
+      min-width: 82px;
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./app/">
+        <img src="./funnai-white.svg" alt="funnAI" />
+      </a>
+      <span class="badge"><span class="dot"></span>3D Relaunch Showcase · 32s · 1080p</span>
+    </header>
+
+    <section class="hero-head">
+      <h1><span class="accent">Aira Wakes the Flock</span> — Promo &amp; Live 3D App</h1>
+      <p class="sub">
+        The relaunch film for <strong>funnAI</strong> and <strong>Proof-of-AI-Work (PoAIW)</strong> featuring real Three.js 3D Aira, synced 120 BPM music and SFX, plus the live interactive 3D Aira web app build.
+      </p>
+    </section>
+
+    <div class="player-card">
+      <div class="video-shell">
+        <video id="promoVideo" controls playsinline preload="metadata" poster="./poster.jpg">
+          <source src="./funnai-aira-relaunch.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+      <div class="actions">
+        <div class="btn-group">
+          <a class="btn btn-primary" href="./app/#/aira">Open Interactive 3D Aira Studio ↗</a>
+          <a class="btn btn-gold" href="./app/">Launch Full funnAI App Demo ↗</a>
+          <a class="btn btn-secondary" href="./funnai-aira-relaunch.mp4" download="funnai-aira-relaunch.mp4">Download MP4 (19.5 MB)</a>
+          <button class="btn btn-secondary" id="copyBtn" type="button">Copy Share Link</button>
+        </div>
+        <span class="meta-line">1920×1080 · 30 fps · −16.8 LUFS · AAC Stereo</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Video Timeline (32.0 s @ 120 BPM)</h2>
+        <div class="beat-list">
+          <div class="beat"><span class="time">0.0 – 4.2s</span><span>Flat Aira mark cracks open into live Three.js 3D Aira</span></div>
+          <div class="beat"><span class="time">4.0 – 9.2s</span><span>Swoop past dormant <code>0 TCYCLES</code> canisters needing fuel</span></div>
+          <div class="beat"><span class="time">9.0 – 14.2s</span><span>Relaunch reveal &amp; multi-token top-ups (<code>ICP</code>, <code>$FUNNAI</code>, <code>BOB</code>, <code>ckBTC</code>)</span></div>
+          <div class="beat"><span class="time">14.0 – 22.2s</span><span>Real UI captures + live <code>PoAIW</code> Challenger/Judge loop</span></div>
+          <div class="beat"><span class="time">22.0 – 27.6s</span><span>3D Aira barrel-roll celebration over the active flock</span></div>
+          <div class="beat"><span class="time">27.3 – 32.0s</span><span>funnAI relaunch lockup &amp; CTA end card</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>What Was Built in funnAI</h2>
+        <ul>
+          <li>Real procedural Three.js 3D Aira model (<code>aira3dModel.ts</code> &amp; <code>Aira3DCanvas.svelte</code>) with moods, orbit controls &amp; Party Parrot animations</li>
+          <li>Interactive <strong>Aira Studio</strong> page (<code>/aira</code>) &amp; persistent <strong>Aira Fleet Companion</strong></li>
+          <li>Integrated into Landing, Mainers dashboard, Mainer accordions &amp; Top-Up celebrations</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Source &amp; Team Links</h2>
+        <ul>
+          <li><a href="https://github.com/onicai/funnAI/pull/223" style="color: var(--cyan);">onicai/funnAI Draft PR #223</a> (3D Aira web app code)</li>
+          <li><a href="https://github.com/kanodia/funnai-aira-relaunch" style="color: var(--cyan);">kanodia/funnai-aira-relaunch</a> (HyperFrames source, private repo)</li>
+          <li>Audio: CC0 120 BPM track + CC0 parrot SFX &amp; bundled HyperFrames SFX</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <span>funnAI × Proof-of-AI-Work · Three.js + HyperFrames</span>
+      <span><a href="./app/">Open App Demo</a> · <a href="./app/#/aira">Aira 3D Studio</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = "Copied Link ✓";
+        setTimeout(() => (copyBtn.textContent = "Copy Share Link"), 2000);
+      } catch {
+        copyBtn.textContent = window.location.href;
+      }
+    });
+  </script>
+</body>
+</html>
